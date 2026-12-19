@@ -5,7 +5,7 @@ Module: sphere_cylinder_docking.py
 
 Author:        Yibo Zhang
 Created:       ‎2026-11-03, ‏‎21:29
-Last Modified: 2026-12-19, 15:20
+Last Modified: 2026-12-19, 15:28
 Version:       2
 Python:        3.15.2
 """
@@ -71,11 +71,11 @@ def check_box(box, tau):
 	a, b, e, f = box
 	if e >= b:
 		return "order", None # fail to have 0 < y < x < 1
-	x, y = interval(a, b), interval(e, f)				   # sin(phi), sin(psi)
-	x2, y2 = interval(a*a, b*b), interval(e*e, f*f)		 # sin^2(phi), sin^2(psi)
+	x, y = interval(a, b), interval(e, f)                   # sin(phi), sin(psi)
+	x2, y2 = interval(a*a, b*b), interval(e*e, f*f)		    # sin^2(phi), sin^2(psi)
 	c2, d2 = interval(1-b*b, 1-a*a), interval(1-f*f, 1-e*e) # cos^2(phi), cos^2(psi)
-	c, d = sqrt_nonnegative(c2), sqrt_nonnegative(d2)	   # cos(phi), cos(psi)
-	u, v = x*d + c*y, c*d - x*y							 # sin(phi+psi), cos(phi+psi)
+	c, d = sqrt_nonnegative(c2), sqrt_nonnegative(d2)       # cos(phi), cos(psi)
+	u, v = x*d + c*y, c*d - x*y                             # sin(phi+psi), cos(phi+psi)
 	U = half_angle_bound(y, d, u, v, (a, b, e, f))
 	if U is not None:
 		bound = upper_fraction(U)
@@ -90,9 +90,9 @@ def check_box(box, tau):
 	r = y / x
 	s = d + c*r
 	B = c*y2/(d*x2)
-	K = (c*u*u/x2).intersection(c*s*s)				# two enclosures of the same exact K
+	K = (c*u*u/x2).intersection(c*s*s)                # two enclosures of the same exact K
 	H = ((u + K*y)/d).intersection(x*s*(1 + c*r*s)/d) # two enclosures of the same exact H
-	J = (y*v/u).intersection(r*v/s)				   # two enclosures of the same exact J
+	J = (y*v/u).intersection(r*v/s)                   # two enclosures of the same exact J
 	C = 1 - B
 	V = -K*J + tau*sqrt_D
 	F1 = K + C + H*y + 2*(1 - J)*V
